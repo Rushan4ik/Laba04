@@ -1,7 +1,7 @@
 [project]
-name = "labs"
+name = "Laba04"
 version = "0.1.0"
-description = "Add your description here"
+description = "Algorithms-packet"
 requires-python = ">=3.12"
 dependencies = [
     "pytest>=8.4.2",
