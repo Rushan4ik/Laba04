@@ -70,60 +70,6 @@ def run_benchmark():
 
     return results
 
-"""
-def growth_section(results):
-    lines = [
-        "\n## Анализ роста времени работы\n",
-        "| Алгоритм | Размеры | Рост времени | Ожидаемый рост |",
-        "|---|---|---|---|",
-    ]
-
-    for algo_name in ALGORITHMS:
-
-        rows = [
-            row for row in results
-            if row["Алгоритм"] == algo_name
-            and row["Тип данных"] == "random"
-        ]
-
-        rows.sort(key=lambda row: row["Размер"])
-
-        for i in range(len(rows) - 1):
-            first = rows[i]
-            second = rows[i + 1]
-
-            n1 = first["Размер"]
-            n2 = second["Размер"]
-
-            if n1 <= 1 or n2 <= 1:
-                continue
-
-            t1 = first["Среднее (мс)"]
-            t2 = second["Среднее (мс)"]
-
-            if t1 == 0:
-                continue
-
-            actual_growth = t2 / t1
-
-            if algo_name == "bubble_sort":
-                expected_growth = (n2 / n1) ** 2
-            else:
-                expected_growth = (
-                    n2 * math.log2(n2)
-                ) / (
-                    n1 * math.log2(n1)
-                )
-
-            lines.append(
-                f"| {algo_name} | {n1} → {n2} "
-                f"| {actual_growth:.2f} "
-                f"| {expected_growth:.2f} |"
-            )
-
-
-    return lines
-"""
 
 def save_to_markdown(results, path="benchmark_report.md"):
     """Сохраняет результаты в Markdown."""
